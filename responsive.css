@@ -1,0 +1,81 @@
+/*
+ * The page is drawn for a fixed 1440px canvas. Below that width these rules
+ * release the fixed sizes and absolute positions so the content can flow.
+ * Tailwind utilities live in a cascade layer, so plain CSS here overrides them.
+ */
+@media (max-width: 1439px) {
+    body { height: auto; }
+
+    body > * {
+        width: 100%;
+        height: auto;
+        padding-inline: clamp(20px, 5vw, 80px);
+    }
+
+    header, header nav,
+    section, section div, section p,
+    footer div, footer p,
+    body > div div, body > div p {
+        width: auto;
+        max-width: 100%;
+        height: auto;
+        position: static;
+    }
+
+    img { max-width: 100%; }
+
+    header { flex-wrap: wrap; gap: 16px 32px; margin-bottom: 24px; padding-top: 16px; }
+    header nav { flex-wrap: wrap; gap: 8px 24px; }
+
+    /* Hero */
+    body > div { flex-wrap: wrap; gap: 48px; padding-block: 64px; top: 0; background-size: cover; }
+    body > div > div { max-width: 541px; gap: 24px; }
+    body > div p:nth-of-type(2) { font-size: clamp(36px, 8vw, 60px); line-height: 1.1; }
+    body > div > img { height: auto; }
+
+    section { width: 100%; margin-bottom: 80px; gap: 40px; }
+    section > div:first-child { gap: 16px; }
+
+    /* Service cards */
+    section > div.flex-row { flex-wrap: wrap; justify-content: center; }
+    section > div.flex-row > div { width: 350px; height: 483px; padding: 16px; }
+
+    /* Quote */
+    section:nth-of-type(2) img { position: static; display: block; margin-bottom: 12px; }
+
+    /* Story */
+    section:nth-of-type(3) { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; }
+    section:nth-of-type(3) p { flex-basis: 100%; }
+    section:nth-of-type(3) img { position: static; height: auto; }
+
+    /* Numbers */
+    section:nth-of-type(4) { flex-wrap: wrap; justify-content: center; }
+    section:nth-of-type(4) > div { width: 314px; }
+
+    /* Why choose us */
+    section:nth-of-type(5) > div:nth-child(2) { gap: 40px; }
+    section:nth-of-type(5) > div:nth-child(2) > div { flex-wrap: wrap; justify-content: center; gap: 40px; }
+    section:nth-of-type(5) > div:nth-child(2) > div > div {
+        width: 409px;
+        display: grid;
+        grid-template-columns: 79px 1fr;
+        column-gap: 24px;
+    }
+    section:nth-of-type(5) > div:nth-child(2) img { position: static; grid-row: span 2; }
+    section:nth-of-type(5) > div:last-child,
+    footer > div:first-child { flex-wrap: wrap; gap: 24px; }
+
+    /* Case studies */
+    section:nth-of-type(6) > .grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px; }
+    section:nth-of-type(6) .grid > div { display: flex; flex-direction: column; }
+    section:nth-of-type(6) .grid img { position: static; width: 100%; height: auto; margin-bottom: 16px; }
+    section:nth-of-type(6) > button { position: static; }
+
+    /* Testimonial and footer */
+    section:nth-of-type(7) { margin-bottom: 0; padding-block: 64px; }
+    section:nth-of-type(7) > p { font-size: clamp(22px, 5vw, 32px); line-height: 1.4; }
+    footer { padding-block: 64px; gap: 48px; }
+    footer > div:last-child { flex-wrap: wrap; align-items: flex-start; justify-content: flex-start; gap: 40px 64px; width: 100%; }
+    footer > div:last-child > div:first-child { flex-basis: 274px; gap: 16px; }
+    footer > div:last-child div { gap: 12px; }
+}
