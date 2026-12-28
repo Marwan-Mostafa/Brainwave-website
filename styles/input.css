@@ -1,0 +1,228 @@
+@import "tailwindcss" source(none);
+@source "../index.html";
+@source "../scripts";
+
+@theme {
+    --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+    --color-ink: #161c2d;
+    --color-brand: #473bf0;
+    --color-brand-dark: #372cc9;
+    --color-green: #68d585;
+    --color-mint: #a5f0b9;
+    --color-red: #d12c2c;
+    --color-mist: #f4f7fa;
+    --color-line: #e7e9ed;
+
+    /* Each size grows from the phone value to the desktop value. */
+    --text-h1: clamp(2.5rem, 2.08rem + 2.1vw, 3.75rem);
+    --text-h2: clamp(1.75rem, 1.58rem + 0.84vw, 2.25rem);
+    --text-h3: clamp(1.25rem, 1.17rem + 0.42vw, 1.5rem);
+    --text-lead: clamp(1.0625rem, 1.02rem + 0.21vw, 1.1875rem);
+
+    --radius-card: 10px;
+    --shadow-lift: 0 24px 40px -16px rgb(22 28 45 / 0.35);
+
+    --default-transition-duration: 250ms;
+    --default-transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-white font-sans text-[17px] leading-[1.7] text-ink;
+    }
+
+    h1, h2, h3 {
+        @apply font-semibold tracking-tight text-balance;
+    }
+
+    button {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--focus, var(--color-brand));
+        outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *, ::before, ::after, ::backdrop {
+            transition: none !important;
+        }
+    }
+}
+
+/* The centred column every section uses: 1110px wide plus the side space. */
+@utility container-page {
+    @apply mx-auto w-full max-w-[1158px] px-6;
+}
+
+/* A field of small dots in the current text colour. */
+@utility dots {
+    background: radial-gradient(circle, currentColor 2.5px, transparent 3px) 0 0 / 16px 16px;
+}
+
+@layer components {
+    /* Text */
+    .eyebrow {
+        @apply text-[13px] leading-normal font-semibold tracking-[1.6px] text-red uppercase;
+    }
+
+    .muted {
+        @apply text-ink/70;
+    }
+
+    .section-title {
+        @apply mx-auto max-w-150 text-center;
+    }
+
+    .section-title h2 {
+        @apply mt-4 text-h2 leading-[1.33];
+    }
+
+    /* Buttons and links */
+    .btn {
+        @apply inline-flex min-h-12.5 shrink-0 items-center justify-center rounded-lg bg-brand px-7 py-3 leading-tight font-semibold text-white transition
+            hover:bg-brand-dark hover:shadow-[0_14px_28px_-8px] hover:shadow-brand/60
+            motion-safe:hover:-translate-y-0.75 active:translate-y-0 active:shadow-none;
+    }
+
+    .link {
+        @apply bg-linear-to-r from-current to-current bg-size-[0_2px] bg-bottom-left bg-no-repeat py-1 transition-[background-size,color] hover:bg-size-[100%_2px];
+    }
+
+    .arrow-link {
+        @apply inline-flex items-center gap-4 font-semibold;
+    }
+
+    .arrow-link svg {
+        @apply h-3.5 w-4.5 transition;
+    }
+
+    .group:hover .arrow-link svg,
+    .arrow-link:hover svg {
+        @apply motion-safe:translate-x-1.5;
+    }
+
+    .social {
+        @apply flex size-11 items-center justify-center rounded-full text-white/70 transition hover:bg-white/10 hover:text-green motion-safe:hover:-translate-y-0.5;
+    }
+
+    /* Services: the button covers the whole card. */
+    .service-card {
+        @apply relative flex flex-col items-center rounded-card px-7 pt-11 pb-8 text-center transition hover:shadow-lift motion-safe:hover:-translate-y-2;
+    }
+
+    .service-card > img {
+        @apply h-33.25 w-auto transition;
+    }
+
+    .service-card:hover > img {
+        @apply motion-safe:scale-106;
+    }
+
+    .service-card h3 {
+        @apply mt-8 text-h3;
+    }
+
+    .service-card p {
+        @apply mt-3 mb-7;
+    }
+
+    .service-card button {
+        @apply mt-auto py-1 after:absolute after:inset-0 after:rounded-card focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:outline-offset-3 focus-visible:after:outline-brand;
+    }
+
+    /* Reasons to choose us */
+    .reason {
+        @apply grid grid-cols-[auto_1fr] gap-x-5 sm:gap-x-6;
+    }
+
+    .reason img {
+        @apply row-span-2 size-14 transition sm:size-19.75;
+    }
+
+    .reason:hover img {
+        @apply motion-safe:-rotate-6 motion-safe:scale-108;
+    }
+
+    .reason h3 {
+        @apply text-[21px] leading-normal;
+    }
+
+    /* Case studies */
+    .work-image {
+        @apply overflow-hidden rounded-card;
+    }
+
+    .work-image img {
+        @apply w-full transition duration-500;
+    }
+
+    .work:hover .work-image img {
+        @apply motion-safe:scale-105;
+    }
+
+    .work h3 {
+        @apply text-h3 leading-snug;
+    }
+
+    .work-text {
+        @apply flex flex-col-reverse pt-6 sm:ps-8;
+    }
+
+    /* "Ready to launch" strip */
+    .cta {
+        @apply flex flex-col items-start justify-between gap-8 md:flex-row md:items-center;
+    }
+
+    .cta h2 {
+        @apply text-[clamp(1.625rem,1.5rem+0.63vw,2rem)] leading-[1.375];
+    }
+
+    .cta p {
+        @apply mt-2 max-w-147.5 text-lead;
+    }
+
+    /* Project form */
+    .field {
+        @apply mt-2 w-full rounded-lg border border-ink/45 bg-white px-4 py-3 leading-normal transition hover:border-brand focus:border-brand;
+    }
+
+    .field:user-invalid {
+        @apply border-red;
+    }
+}
+
+/* Project dialog: fades and rises in, and back out. */
+.project-dialog {
+    @apply m-auto w-[min(100%-2rem,34rem)] rounded-2xl bg-white p-6 text-ink opacity-0 shadow-lift sm:p-9 motion-safe:translate-y-6;
+    transition: opacity 250ms, translate 250ms, overlay 250ms allow-discrete, display 250ms allow-discrete;
+
+    &::backdrop {
+        background: rgb(22 28 45 / 0.65);
+    }
+
+    &[open] {
+        @apply translate-y-0 opacity-100;
+    }
+
+    @starting-style {
+        &[open] {
+            @apply opacity-0 motion-safe:translate-y-6;
+        }
+    }
+}
+
+html:has(.project-dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+}

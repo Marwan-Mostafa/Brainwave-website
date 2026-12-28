@@ -1,379 +1,306 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <meta name="description" content="Brainwave landing page built with HTML and Tailwind CSS by Marwan Mostafa.">
-        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-        <link rel="stylesheet" href="style.css">
-        <link rel="stylesheet" href="./WEB/css/clash-display.css">
-        <link rel="stylesheet" href="responsive.css">
-        <style type="text/tailwindcss">
-        @theme {
-            --font-clash-extralight: 'ClashDisplay-Extralight', sans-serif;
-            --font-clash-light: 'ClashDisplay-Light', sans-serif;
-            --font-clash-regular: 'ClashDisplay-Regular', sans-serif;
-            --font-clash-medium: 'ClashDisplay-Medium', sans-serif;
-            --font-clash-semibold: 'ClashDisplay-Semibold', sans-serif;
-            --font-clash-bold: 'ClashDisplay-Bold', sans-serif;
-            --font-clash-variable: 'ClashDisplay-Variable', sans-serif;
-        }
-        </style>
-        <title>Brainwave.io</title>
-    </head>
-    <body class="w-full h-1928.25 flex flex-col items-center overflow-x-hidden">
-        <header class="flex relative top-4 justify-between items-center w-350 h-12.5 z-1">
-            <p class="w-38.5 h-7 font-clash-semibold items-center flex text-[24px] tracking-[-0.13px] text-[#161C2D]
-            transition-all duration-300 hover:scale-[1.04] hover:text-[#473BF0] cursor-pointer">
-                Brainwave.io
-            </p>
-            <nav class="flex justify-between w-100 h-6.5 text-[20px]/[26px] tracking-[-0.1px] capitalize text-[#161C2D] font-clash-semibold">
-                <a href="#" class="relative group">
-                    demos
-                    <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-[#473BF0] transition-all duration-300 group-hover:w-full"></span>
-                </a>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brainwave.io | Design, web and content agency</title>
+    <meta name="description" content="Brainwave helps businesses grow with graphic design, web development and content writing.">
+    <meta name="theme-color" content="#f4f7fa">
+    <meta property="og:title" content="Brainwave.io | Design, web and content agency">
+    <meta property="og:description" content="Graphic design, web development and content writing.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://marwan-mostafa.github.io/Brainwave-website/">
+    <meta property="og:image" content="https://marwan-mostafa.github.io/Brainwave-website/images/hero.webp">
+    <link rel="icon" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap">
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="scripts/main.js" type="module"></script>
+</head>
+<body>
+    <a href="#main" class="btn sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-20">Skip to content</a>
 
-                <a href="#" class="relative group">
-                    pages
-                    <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-[#473BF0] transition-all duration-300 group-hover:w-full"></span>
-                </a>
+    <header class="container-page absolute inset-x-0 top-0 z-10 flex items-center justify-between py-4">
+        <a href="#main" class="text-2xl font-semibold tracking-tight transition hover:text-brand">Brainwave.io</a>
 
-                <a href="#" class="relative group">
-                    support
-                    <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-[#473BF0] transition-all duration-300 group-hover:w-full"></span>
-                </a>
+        <button type="button" id="menu-toggle" class="group -me-2 flex size-11 flex-col items-center justify-center gap-1.5 lg:hidden" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+            <span class="h-0.5 w-6 bg-ink transition group-aria-expanded:translate-y-2 group-aria-expanded:rotate-45"></span>
+            <span class="h-0.5 w-6 bg-ink transition group-aria-expanded:opacity-0"></span>
+            <span class="h-0.5 w-6 bg-ink transition group-aria-expanded:-translate-y-2 group-aria-expanded:-rotate-45"></span>
+        </button>
 
-                <a href="#" class="relative group">
-                    contact
-                    <span class="absolute left-0 bottom-0 w-0 h-0.5 bg-[#473BF0] transition-all duration-300 group-hover:w-full"></span>
-                </a>
-            </nav>
+        <nav id="menu" aria-label="Main" class="absolute inset-x-6 top-full hidden flex-col items-start gap-4 rounded-card bg-white p-6 font-semibold shadow-lift data-open:flex lg:static lg:ms-13 lg:flex lg:grow lg:flex-row lg:items-center lg:gap-10 lg:bg-transparent lg:p-0 lg:shadow-none">
+            <a class="link hover:text-brand" href="#services">Services</a>
+            <a class="link hover:text-brand" href="#story">Our story</a>
+            <a class="link hover:text-brand" href="#work">Work</a>
+            <a class="link hover:text-brand" href="#contact">Contact</a>
+            <button type="button" class="btn max-lg:w-full lg:ms-auto" data-project>Start a project</button>
+        </nav>
+    </header>
 
-            <button class="relative overflow-hidden group text-[17px] rounded-lg tracking-[-0.1px] 
-            bg-linear-to-r bg-[#473BF0] w-52.25 h-12.5 text-white font-clash-semibold 
-            transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(111,91,255,0.6)] 
-            hover:-translate-y-0.75 cursor-pointer">
-            
-                <span class="relative z-10">Get started a project</span>
-                
-                <span class="absolute inset-0 bg-white/40 opacity-0 group-hover:opacity-20 transition-all duration-300"></span>
-
-                <span class="absolute top-0 -left-1/3 w-1/3 h-full bg-linear-to-r from-transparent via-white/70 to-transparent
-                transform skew-x-45 opacity-0 group-hover:opacity-70 transition-all duration-700 group-hover:translate-x-[230%]">
-                </span>
-
-            </button>
-        </header>
-
-        <div class="flex justify-center items-center gap-42 w-full h-200.25 bg-[url('./images/bg.svg')]  relative -top-13 z-0">
-            
-            <div class="flex flex-col justify-between w-135.25 h-96.5">
-                <p class="text-[13px] tracking-[1.63px] uppercase text-[#F64B4B] w-55 h-4 font-clash-medium">Let's shift your business</p>
-                <p class="w-135.25 h-32.5 text-[60px]/[65px] tracking-[-2px] text-[#161C2D] font-clash-regular">Shift your business fast with Shade Pro.</p>
-                <p class="w-125 h-24 opacity-[0.7] text-[19px]/[32px] font-clash-regular tracking-[-0.2px] text-[#161C2D]">
-                    With lots of unique blocks, you can easily build a page without coding.
-                     Build your next consultancy website within few minutes.
-                </p>
-                <button class="relative overflow-hidden group text-[17px] rounded-lg tracking-[-0.1px] 
-            bg-linear-to-r bg-[#473BF0] w-52.25 h-12.5 text-white font-clash-semibold 
-            transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(111,91,255,0.6)] 
-            hover:-translate-y-0.75 cursor-pointer">
-            
-                <span class="relative z-10">Get started a project</span>
-                
-                <span class="absolute inset-0 bg-white/40 opacity-0 group-hover:opacity-20 transition-all duration-300"></span>
-
-                <span class="absolute top-0 -left-1/3 w-1/3 h-full bg-linear-to-r from-transparent via-white/70 to-transparent
-                transform skew-x-45 opacity-0 group-hover:opacity-70 transition-all duration-700 group-hover:translate-x-[230%]">
-                </span>
-
-            </button>
-            </div>
-            <img src="./images/img.svg" alt="image" class="w-115.75 h-126">
-        </div>
-
-        <section class="flex flex-col relative justify-center items-center gap-10 w-290.75 h-188 mb-20">
-            <div class="flex flex-col justify-between absolute top-0 w-147.25 h-33.75">
-                <p class="w-147.25 h-4 text-[#F64B4B] text-center tracking-[1.63px] uppercase font-clash-medium">Our services</p>
-                <p class="text-[36px]/[48px] text-center text-[#161C2D] font-clash-regular">
-                    We provide great services for our customers based on needs
-                </p>
-            </div>
-            <div class="flex flex-row gap-8 absolute top-50">
-                <div class="flex flex-col justify-around items-center w-87.5 h-120.75 bg-[#68D585] rounded-lg">
-                    <img src="./images/graphic.svg" alt="Graphic Photo" class="w-29.5 h-33.25">
-                    <p class="w-42.5 h-8.5 text-[24px]/[34px] tracking-[-0.5px] text-white font-clash-medium">Graphic Design</p>
-                    <p class="w-74 h-21.75 opacity-[0.65] text-[17px]/[29px] text-center  text-white font-clash-regular">
-                        With lots of unique blocks, you can easily build a page without coding. Build your next landing page.
-                    </p>
-                    <button class="cursor-pointer w-30.75 h-8 font-clash-medium text-white
-                    duration-300 hover:-translate-y-0.75">
-                        Learn more
-                    </button>
-                </div>
-                <div class="flex flex-col justify-around items-center w-87.5 h-120.75 bg-[#473BF0] rounded-lg">
-                    <img src="./images/webDevelopment.svg" alt="Web Development" class="w-29.5 h-33.25">
-                    <p class="text-center w-58.75 h-8.5 text-[23px]/[34px] text-white font-clash-medium">
-                        Web Development
-                    </p>
-                    <p class="w-74 h-21.75 opacity-[0.65] text-[17px]/[29px] text-center  text-white font-clash-regular">
-                        With lots of unique blocks, you can easily build a page without coding. Build your next landing page.
-                    </p>
-                    <button class="cursor-pointer w-30.75 h-8 font-clash-medium text-white
-                    duration-300 hover:-translate-y-0.75">
-                        Learn more
-                    </button>
-                </div>
-                
-                <div class="flex flex-col justify-around items-center w-87.5 h-120.75 bg-[#F64B4B] rounded-lg">
-                    <img src="./images/contentWriting.svg" alt="Content Writing" class="w-29.5 h-33.25">
-                    <p class="w-44.75 h-8.5 text-[24px]/[34px] tracking-[-0.5px] text-white font-clash-medium">Content Writing</p>
-                    <p class="w-74 h-21.75 opacity-[0.65] text-[17px]/[29px] text-center  text-white font-clash-regular">
-                        With lots of unique blocks, you can easily build a page without coding. Build your next landing page.
-                    </p>
-                    <button class="cursor-pointer w-30.75 h-8 font-clash-medium text-white
-                    duration-300 hover:-translate-y-0.75">
-                        Learn more
-                    </button>
-                </div>
-            </div>
-        </section>
-        
-        <section class="flex flex-col justify-between items-center w-277 h-75.25">
-            <div class="w-245 h-44.5 relative">
-                <img src="./images/oval.svg" alt="Oval" class="w-41 h-41">
-                <img src="./images/star.svg" alt="Stars" class="w-30.75 hh-4.75 absolute top-0 left-60">
-                <p class="w-188.75 h-19.5 text-[24px]/[34px] text-[#161C2D] font-clash-medium absolute top-10 left-60">
-                    “OMG! I cannot believe that I have got a brand new landing page after getting Albino.
-                    It was super easy to edit and publish.”
-                </p>
-                <p class="w-62 h-7.25 absolute top-35 left-60 text-[#161C2D] text-[17px]/[29px] font-clash-medium">Franklin Hicks
-                    <span class="w-29.75 h-7.25 opacity-[0.7] font-clash-regular">Web Developer</span>
-                </p>
-            </div>
-            <div class="w-full h-px border-[#E7EPED]"></div>
-        </section>
-
-        <section class="w-[1110px] h-[883px] relative mb-40">
-            <p class="w-[100px] h-4 text-[13px] uppercase tracking-[1.63px] text-[#F64B4B] font-clash-medium absolute top-0 left-0">Our Story</p>    
-            <p class="w-[585px] h-16 text-[36px]/[48px] font-clash-regular absolute top-22">
-                    We know how everything works and why your business is failing over and over again.
-                </p>
-                <img class="col-span-2 rounded-lg w-[445px] h-[565px] absolute bottom-0" alt="Our story photo 1" src="./images/image1.svg" />
-            
-                <img class="absolute rounded-lg w-[318px] h-[332px] top-60 right-60" alt="Our story photo 2" src="./images/image2.svg" />
-                <img class="rounded-lg absolute w-40 h-[167px] right-0 top-80" alt="Our story photo 3" src="./images/image3.svg" />
-                <p class="absolute bottom-20 right-20 w-[490px] h-[116px] opacity-[0.7] text-[17px]/[29px] text-[#161C2D] font-clash-regular">
-                    We share common trends and strategies for improving your rental income and making sure you stay in high demand.
-                    With lots of unique blocks, you can easily build a page without coding. Build your next landing page.
-                </p>
-
-        </section>
-
-        <section class="w-[1074px] h-[140px] flex justify-between items-center mb-40">
-            <div class="w-[314px] h-[140px] flex flex-col justify-between items-center">
-                <p class="w-[81px] h-[81px] text-[48px]/[58px] text-[#161C2D] font-clash-semibold">1M+</p>
-                <p class="w-[314px] h-16 opacity-[0.7] text-[19px]/[32px] text-center">
-                    Customers visit Omega every month to get their service done.
-                </p>
-            </div>
-            <div class="w-[314px] h-[140px] flex flex-col justify-between items-center">
-                <p class="w-[81px] h-[81px] text-[48px]/[58px] text-[#161C2D] font-clash-semibold">92%</p>
-                <p class="w-[314px] h-16 opacity-[0.7] text-[19px]/[32px] text-center">
-                    Satisfaction rate comes from our awesome customers.
-                </p>
-            </div>
-            <div class="w-[314px] h-[140px] flex flex-col justify-between items-center">
-                <p class="w-[146px] h-[58px] text-[48px]/[58px] text-[#161C2D] font-clash-semibold">4.9/5.0</p>
-                <p class="w-[314px] h-16 opacity-[0.7] text-[19px]/[32px] text-center">
-                    Average customer ratings we have got all over internet.
-                </p>
-            </div>
-        </section>
-
-        <section class="w-[1634px] h-[1118px] flex flex-col justify-around items-center mb-20">
-            <div class="flex flex-col justify-between w-[589px] h-[135px]">
-                <p class="w-[589px] h-4 text-[#F64B4B] text-center tracking-[1.63px] uppercase font-clash-medium">Why choose us</p>
-                <p class="text-[36px]/[48px] text-center text-[#161C2D] font-clash-regular">
-                    People choose us because we serve the best for everyone
-                </p>
-            </div>
-            <div class="w-[870px] h-[330px] flex flex-col justify-between">
-                <div class="flex justify-between">
-                    <div class="w-[409px] h-[134px] relative">
-                    <img src="./images/user.svg" alt="User" class="absolute left-0 w-[79px] h-[79px]">
-                    <p class="w-[285px] h-8 text-[21px]/[32px] text-[#161C2D] font-clash-semibold absolute top-0 right-5">Dedicated project manager</p>
-                    <p class="w-[300px] h-[87px] opacity-[0.7] text-[17px]/[29px] text-[#161C2D] font-clash-regular absolute bottom-2 right-1">
-                        With lots of unique blocks, you can easily build a page without coding. Build your next landing page.
-                    </p>
-                    </div>
-                    <div class="w-[409px] h-[134px] relative">
-                        <img src="./images/icon.svg" alt="User" class="absolute left-0 w-[79px] h-[79px]">
-                        <p class="w-[285px] h-8 text-[21px]/[32px] text-[#161C2D] font-clash-semibold absolute top-0 right-5">Organized tasks</p>
-                        <p class="w-[300px] h-[87px] opacity-[0.7] text-[17px]/[29px] text-[#161C2D] font-clash-regular absolute bottom-2 right-1">
-                            With lots of unique blocks, you can easily build a page without coding. Build your next landing page.
-                        </p>
-                    </div>
-                </div>
-
-                <div class="flex justify-between">
-                    <div class="w-[409px] h-[134px] relative">
-                    <img src="./images/message.svg" alt="User" class="absolute left-0 w-[79px] h-[79px]">
-                    <p class="w-[285px] h-8 text-[21px]/[32px] text-[#161C2D] font-clash-semibold absolute top-0 right-5">Easy feedback sharing</p>
-                    <p class="w-[300px] h-[87px] opacity-[0.7] text-[17px]/[29px] text-[#161C2D] font-clash-regular absolute bottom-2 right-1">
-                        With lots of unique blocks, you can easily build a page without coding. Build your next landing page.
-                    </p>
-                    </div>
-                    <div class="w-[409px] h-[134px] relative">
-                        <img src="./images/last.svg" alt="User" class="absolute left-0 w-[79px] h-[79px]">
-                        <p class="w-[285px] h-8 text-[21px]/[32px] text-[#161C2D] font-clash-semibold absolute top-0 right-5">Never miss deadline</p>
-                        <p class="w-[300px] h-[87px] opacity-[0.7] text-[17px]/[29px] text-[#161C2D] font-clash-regular absolute bottom-2 right-1">
-                            With lots of unique blocks, you can easily build a page without coding. Build your next landing page.
-                        </p>
-                    </div>
-                </div>
-            </div>
-            <div class="w-[1110px] h-32 flex justify-between items-center">
-                <div class="w-[589px] h-32">
-                    <p class="w-[556px] h-11 text-[32px]/[44px] text-[#161C2D] font-clash-semibold">
-                        Ready to launch your next project?
-                    </p>
-                    <p class="w-[589px] h-16 text-[19px]/[32px] text-[#161C2D] font-clash-regular">
+    <main id="main">
+        <section class="bg-mist bg-[url(../images/waves-light.webp)] bg-cover">
+            <div class="container-page grid items-center gap-12 pt-32 pb-20 lg:min-h-200 lg:grid-cols-[1fr_463px] lg:gap-16 lg:pt-20 lg:pb-16">
+                <div>
+                    <p class="eyebrow">Let's shift your business</p>
+                    <h1 class="mt-5 max-w-140 text-h1 leading-[1.08]">Shift your business fast with Brainwave.</h1>
+                    <p class="muted mt-6 max-w-125 text-lead">
                         With lots of unique blocks, you can easily build a page without coding.
-                        Build your next landing page.
+                        Build your next consultancy website within a few minutes.
                     </p>
+                    <button type="button" class="btn mt-8" data-project>Start a project</button>
                 </div>
-                <button class="relative overflow-hidden group text-[17px] rounded-lg tracking-[-0.1px] 
-                    bg-linear-to-r bg-[#473BF0] w-[209px] h-[50px] text-white font-clash-semibold 
-                    transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(111,91,255,0.6)] 
-                    hover:-translate-y-[3px] cursor-pointer">
-                    
-                    <span class="relative z-10">Get started a project</span>
-                    
-                    <span class="absolute inset-0 bg-white/40 opacity-0 group-hover:opacity-20 transition-all duration-300"></span>
-
-                    <span class="absolute top-0 -left-1/3 w-1/3 h-full bg-linear-to-r from-transparent via-white/70 to-transparent
-                    transform skew-x-45 opacity-0 group-hover:opacity-70 transition-all duration-700 group-hover:translate-x-[230%]">
-                    </span>
-                </button>
+                <img src="images/hero.webp" alt="Smiling woman with red hair in a bright office" width="926" height="1008" fetchpriority="high" class="mx-auto w-full max-w-90 lg:max-w-none">
             </div>
         </section>
 
-        <section class="w-[1070px] h-[1497px] flex flex-col items-center justify-between">
-            <div class="flex flex-col justify-between w-[589px] h-[135px]">
-                <p class="w-[589px] h-4 text-[#F64B4B] text-center tracking-[1.63px] uppercase font-clash-medium">Case studies</p>
-                <p class="text-[36px]/[48px] text-center text-[#161C2D] font-clash-regular">
-                    Our works describe why we are the best in the business
-                </p>
+        <section id="services" class="container-page pt-20 lg:pt-30">
+            <div class="section-title">
+                <p class="eyebrow">Our services</p>
+                <h2>We provide great services for our customers based on needs</h2>
             </div>
-            <div class="grid grid-cols-2 w-[1070px] h-[1200px]">
-                <div class="relative w-[500px] h-[640px]">
-                    <img src="./images/first.svg" alt="First Photo" class="w-[500px] h-[540px] rounded-[10px] absolute top-0">
-                    <p class="w-[115px] h-[26px] opacity-[0.7] text-[15px]/[26px] text-[#161C2D] font-clash-regular absolute left-10 bottom-12">Graphic Design</p>
-                    <p class="w-[270px] h-[34px] text-[24px]/[34px] text-[#161C2D] font-clash-semibold absolute bottom-4 left-10">Aura Branding Design</p>
-                </div>
-                <div class="relative w-[500px] h-[444px] -right-9">
-                    <img src="./images/third.svg" alt="first" class="w-[500px] h-[342px] rounded-[10px] absolute top-0">
-                    <p class="w-[115px] h-[26px] opacity-[0.7] text-[15px]/[26px] text-[#161C2D] font-clash-regular absolute left-10 bottom-12">Graphic Design</p>
-                    <p class="w-[270px] h-[34px] text-[24px]/[34px] text-[#161C2D] font-clash-semibold absolute bottom-4 left-10">AB.S Snack Packaging</p>
-                </div>
-                <div class="relative w-[500px] h-[444px] top-9">
-                    <img src="./images/second.svg" alt="second" class="w-[500px] h-[346px] rounded-[10px] absolute top-0">
-                    <p class="w-[132px] h-[26px] opacity-[0.7] text-[15px]/[26px] text-[#161C2D] font-clash-regular absolute left-10 bottom-12">Web Development</p>
-                    <p class="w-[376px] h-[34px] text-[24px]/[34px] text-[#161C2D] font-clash-semibold absolute bottom-4 left-10">Gradient Website Development</p>
-                </div>
-                <div class="relative w-[500px] h-[640px] -top-40 -right-9">
-                    <img src="./images/fourth.svg" alt="Fourth" class="w-[500px] h-[540px] rounded-[10px] absolute top-0">
-                    <p class="w-[115px] h-[26px] opacity-[0.7] text-[15px]/[26px] text-[#161C2D] font-clash-regular absolute left-10 bottom-12">Content Writing</p>
-                    <p class="w-[310px] h-[34px] text-[24px]/[34px] text-[#161C2D] font-clash-semibold absolute bottom-4 left-10">Magazine Content Writing</p>
-                </div>
+
+            <div class="relative mt-12 lg:mt-17">
+                <div class="dots absolute -right-11 -bottom-12 h-20 w-44 text-green/60 max-xl:hidden" aria-hidden="true"></div>
+                <ul class="relative grid gap-8 md:max-lg:mx-auto md:max-lg:max-w-160 lg:grid-cols-3 lg:gap-7.5">
+                    <li class="service-card group bg-green">
+                        <img src="images/graphic-design.svg" alt="" width="118" height="133" loading="lazy">
+                        <h3>Graphic Design</h3>
+                        <p>With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
+                        <button type="button" class="arrow-link" data-project="Graphic Design">Ask about design <svg aria-hidden="true"><use href="images/icons.svg#arrow"/></svg></button>
+                    </li>
+                    <li class="service-card group bg-brand text-white">
+                        <img src="images/web-development.svg" alt="" width="146" height="135" loading="lazy">
+                        <h3>Web Development</h3>
+                        <p>With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
+                        <button type="button" class="arrow-link" data-project="Web Development">Ask about websites <svg aria-hidden="true"><use href="images/icons.svg#arrow"/></svg></button>
+                    </li>
+                    <li class="service-card group bg-red text-white">
+                        <img src="images/content-writing.svg" alt="" width="115" height="143" loading="lazy">
+                        <h3>Content Writing</h3>
+                        <p>With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
+                        <button type="button" class="arrow-link" data-project="Content Writing">Ask about content <svg aria-hidden="true"><use href="images/icons.svg#arrow"/></svg></button>
+                    </li>
+                </ul>
             </div>
-            <button class="relative -top-16 cursor-pointer w-[147px] h-8 font-clash-semibold text-[21px]/[32px] text-[#473BF0]
-            duration-300 hover:-translate-y-[3px]">
-                See all works
-            </button>
-        </section>
-        <section class="w-[1600px] h-[635px] bg-[#473BF0] flex flex-col justify-center items-center gap-5">
-            <p class="text-[#68D585] uppercase font-clash-semibold tracking-[3px]">Testimonial</p>
-            <p class="w-[589px] h-4 text-[32px]/[44px] text-center text-white font-clash-medium">
-                "Simply the best. Better than all the rest.
-                I'd recommend this product to beginners and advanced users."
-            </p>
-            <div class="flex flex-col justify-between items-center relative -bottom-40">
-                <img src="./images/m.jpg" alt="Oval" class="w-[76px] h-[76px] rounded-full bg-cover">
-                <p class="w-40 text-center h-[29px] text-white text-[17px]/[29px] font-clash-semibold">Marwan Mostafa</p>
-                <p class="w-40 h-[107px] opacity-[0.65] text-white text-[15px]/[26px] font-clash-regular text-center">Frontend Developer</p>
-            </div>
+
+            <figure class="mt-20 flex flex-col items-start gap-8 border-b border-line pb-20 md:flex-row md:items-center md:gap-20 md:px-10 lg:mt-37 lg:px-20 lg:pb-30">
+                <img src="images/franklin-hicks.webp" alt="" width="256" height="256" loading="lazy" class="size-28 rounded-full md:size-41">
+                <div>
+                    <img src="images/stars.svg" alt="5 out of 5 stars" width="123" height="19">
+                    <blockquote class="mt-5 text-h3 leading-[1.42] font-semibold">
+                        “OMG! I cannot believe that I have got a brand new landing page after getting Brainwave. It was super easy to edit and publish.”
+                    </blockquote>
+                    <figcaption class="mt-5"><span class="font-semibold">Franklin Hicks</span> <span class="muted ms-1">Web Developer</span></figcaption>
+                </div>
+            </figure>
         </section>
 
-            <footer class="w-[1602px] h-[793px] flex flex-col items-center justify-around bg-[#161C2D] text-white">
-            <div class="flex justify-between items-center w-[1110px] h-32">
-                <div class="flex flex-col justify-between w-[589px] h-32">
-                    <p class="w-[556px] h-11 text-[32px]/[44px] font-clash-semibold">Ready to launch your next project?</p>
-                    <p class="w-[589px] h-16 font-clash-regular text-[19px]/[32px] opacity-[0.65]">With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
-                </div>
-                <button class="relative overflow-hidden group text-[17px] rounded-lg tracking-[-0.1px] 
-                    bg-linear-to-r bg-[#473BF0] w-[209px] h-[50px] text-white font-clash-semibold 
-                    transition-all duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(111,91,255,0.6)] 
-                    hover:-translate-y-[3px] cursor-pointer">
-                    
-                    <span class="relative z-10">Get started a project</span>
-                    
-                    <span class="absolute inset-0 bg-white/40 opacity-0 group-hover:opacity-20 transition-all duration-300"></span>
+        <section id="story" class="container-page pt-20 pb-20 lg:pt-30 lg:pb-33">
+            <p class="eyebrow">Our story</p>
+            <h2 class="mt-5 max-w-130 text-h2 leading-[1.33]">We know how everything works and why your business is failing over and over again.</h2>
 
-                    <span class="absolute top-0 -left-1/3 w-1/3 h-full bg-linear-to-r from-transparent via-white/70 to-transparent
-                    transform skew-x-45 opacity-0 group-hover:opacity-70 transition-all duration-700 group-hover:translate-x-[230%]">
-                    </span>
-
-                </button>
-            </div>
-            <div class="flex justify-around items-center w-[1600px] h-[496px]">
-                <div class="flex flex-col justify-between w-[274px] h-[209px]">
-                    <p class="w-[154px] h-7 font-clash-semibold items-center flex text-[24px] tracking-[-0.13px]
-                        transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">
-                            Brainwave.io
-                        </p>
-                    <p class="w-[274px] h-[78px] opacity-[0.65] text-[15px]/[26px] font-clash-light">
+            <div class="mt-10 grid gap-8 md:grid-cols-[445fr_568fr] md:items-start md:gap-10 lg:mt-30 lg:gap-24">
+                <img src="images/story-founder.webp" alt="Bearded man in round glasses under pink and blue light" width="445" height="565" loading="lazy" class="w-full rounded-card">
+                <div class="lg:-mt-17">
+                    <div class="grid grid-cols-[2fr_1fr] items-center gap-6 lg:gap-23">
+                        <div class="relative">
+                            <div class="dots absolute -top-12 -right-13 h-28 w-27 text-brand max-xl:hidden" aria-hidden="true"></div>
+                            <img src="images/story-designer.webp" alt="Woman in profile surrounded by falling confetti" width="318" height="332" loading="lazy" class="relative w-full rounded-card">
+                        </div>
+                        <img src="images/story-celebration.webp" alt="Person covering one eye with a lollipop" width="253" height="264" loading="lazy" class="w-full rounded-card">
+                    </div>
+                    <p class="muted mt-8 max-w-122.5 lg:mt-27">
+                        We share common trends and strategies for improving your rental income and making sure you stay in high demand.
                         With lots of unique blocks, you can easily build a page without coding. Build your next landing page.
                     </p>
                 </div>
-                <div class="w-36 h-[206px] flex flex-col justify-between">
-                    <p class="w-[68px] h-[26px] opacity-[0.65] text-[15px]/[26px] font-clash-light">Company</p>
-                    <div class="flex flex-col justify-between font-clash-regular capitalize w-36 h-40">
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">about us</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">contact us</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">careers</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">press</p>
-                    </div>
+            </div>
+
+            <dl class="mt-20 grid gap-12 text-center sm:grid-cols-3 sm:gap-8 lg:mt-30 lg:gap-16">
+                <div class="flex flex-col-reverse justify-end gap-2">
+                    <dt class="muted mx-auto max-w-78 text-lead">Customers visit Brainwave every month to get their service done.</dt>
+                    <dd class="text-5xl font-semibold tracking-tight">1M+</dd>
                 </div>
-                <div class="w-36 h-[212px] flex flex-col justify-between">
-                    <p class="w-[68px] h-[26px] opacity-[0.65] text-[15px]/[26px] font-clash-light relative top-2">Product</p>
-                    <div class="flex flex-col justify-between font-clash-regular items-start capitalize w-36 h-40">
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">features</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">pricing</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">news</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">help desk</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">support</p>
-                    </div>
+                <div class="flex flex-col-reverse justify-end gap-2">
+                    <dt class="muted mx-auto max-w-78 text-lead">Satisfaction rate comes from our awesome customers.</dt>
+                    <dd class="text-5xl font-semibold tracking-tight">92%</dd>
                 </div>
-                <div class="w-36 h-[206px] flex flex-col justify-between">
-                    <p class="w-[68px] h-[26px] opacity-[0.65] text-[15px]/[26px] font-clash-light relative top-2">Services</p>
-                    <div class="flex flex-col justify-around font-clash-regular items-start capitalize w-36 h-40">
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">digital marketing</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">content writing</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">seo for business</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">ui design</p>
-                    </div>
+                <div class="flex flex-col-reverse justify-end gap-2">
+                    <dt class="muted mx-auto max-w-78 text-lead">Average customer ratings we have got all over the internet.</dt>
+                    <dd class="text-5xl font-semibold tracking-tight">4.9/5.0</dd>
                 </div>
-                <div class="w-36 h-[206px] flex flex-col justify-between">
-                    <p class="w-[68px] h-[26px] opacity-[0.65] text-[15px]/[26px] font-clash-light relative top-2">Legal</p>
-                    <div class="flex flex-col justify-around font-clash-regular items-start capitalize w-36 h-40">
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">privacy policy</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">terms & condition</p>
-                        <p class="transition-all duration-300 hover:scale-[1.04] hover:text-[#68D585] cursor-pointer">return policy</p>
+            </dl>
+        </section>
+
+        <section id="why" class="relative overflow-hidden bg-mist py-20 lg:pt-30">
+            <div class="dots absolute top-42 left-0 h-28 w-24 text-ink max-xl:hidden" aria-hidden="true"></div>
+            <div class="container-page">
+                <div class="section-title">
+                    <p class="eyebrow">Why choose us</p>
+                    <h2>People choose us because we serve the best for everyone</h2>
+                </div>
+
+                <ul class="mx-auto mt-14 grid max-w-218 gap-x-13 gap-y-12 md:grid-cols-2 lg:mt-20 lg:gap-y-16">
+                    <li class="reason">
+                        <img src="images/manager.svg" alt="" width="79" height="79" loading="lazy">
+                        <h3>Dedicated project manager</h3>
+                        <p class="muted mt-2">With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
+                    </li>
+                    <li class="reason">
+                        <img src="images/tasks.svg" alt="" width="79" height="79" loading="lazy">
+                        <h3>Organized tasks</h3>
+                        <p class="muted mt-2">With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
+                    </li>
+                    <li class="reason">
+                        <img src="images/feedback.svg" alt="" width="79" height="79" loading="lazy">
+                        <h3>Easy feedback sharing</h3>
+                        <p class="muted mt-2">With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
+                    </li>
+                    <li class="reason">
+                        <img src="images/deadline.svg" alt="" width="79" height="79" loading="lazy">
+                        <h3>Never miss a deadline</h3>
+                        <p class="muted mt-2">With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
+                    </li>
+                </ul>
+
+                <div class="cta mt-20 border-t border-ink/10 pt-16 lg:mt-25 lg:pt-20">
+                    <div>
+                        <h2>Ready to launch your next project?</h2>
+                        <p class="muted">With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
                     </div>
+                    <button type="button" class="btn" data-project>Start a project</button>
                 </div>
             </div>
-        </footer>
-    </body>
+        </section>
+
+        <section id="work" class="container-page py-20 lg:py-30">
+            <div class="section-title">
+                <p class="eyebrow">Case studies</p>
+                <h2>Our works describe why we are the best in the business</h2>
+            </div>
+
+            <div class="mx-auto mt-14 grid max-w-267.5 gap-12 md:grid-cols-2 md:items-start md:gap-8 lg:mt-20 lg:gap-17.5">
+                <div class="grid gap-12 lg:gap-15">
+                    <article class="work">
+                        <div class="work-image"><img src="images/work-aura.webp" alt="Aura spray bottle beside a magazine and pine cones" width="500" height="540" loading="lazy"></div>
+                        <div class="work-text"><h3>Aura Branding Design</h3><p class="muted text-[15px]">Graphic Design</p></div>
+                    </article>
+                    <article class="work">
+                        <div class="work-image"><img src="images/work-gradient.webp" alt="Gradient website shown on a tablet" width="500" height="346" loading="lazy"></div>
+                        <div class="work-text"><h3>Gradient Website Development</h3><p class="muted text-[15px]">Web Development</p></div>
+                    </article>
+                </div>
+                <div class="grid gap-12 lg:gap-15">
+                    <article class="work">
+                        <div class="work-image"><img src="images/work-snacks.webp" alt="Three colourful AB.S fruit crisp packets" width="500" height="342" loading="lazy"></div>
+                        <div class="work-text"><h3>AB.S Snack Packaging</h3><p class="muted text-[15px]">Graphic Design</p></div>
+                    </article>
+                    <article class="work">
+                        <div class="work-image"><img src="images/work-magazine.webp" alt="Yellow magazine cover on a green background" width="500" height="540" loading="lazy"></div>
+                        <div class="work-text"><h3>Magazine Content Writing</h3><p class="muted text-[15px]">Content Writing</p></div>
+                    </article>
+                </div>
+            </div>
+
+            <p class="mt-14 text-center lg:mt-18">
+                <button type="button" class="arrow-link link text-[21px] text-brand" data-project>Start one like these <svg aria-hidden="true"><use href="images/icons.svg#arrow"/></svg></button>
+            </p>
+        </section>
+
+        <section id="testimonial" class="bg-brand bg-[url(../images/waves-brand.webp)] bg-cover py-20 text-white lg:py-33" aria-labelledby="testimonial-title">
+            <div class="container-page">
+                <h2 id="testimonial-title" class="eyebrow text-center text-mint">Testimonial</h2>
+                <figure class="mx-auto mt-8 flex max-w-150 flex-col items-center text-center">
+                    <blockquote class="text-[clamp(1.5rem,1.33rem+0.84vw,2rem)] leading-[1.375] font-semibold text-balance">
+                        “Simply the best. Better than all the rest. I'd recommend this product to beginners and advanced users.”
+                    </blockquote>
+                    <img src="images/ian-klein.webp" alt="" width="152" height="152" loading="lazy" class="mt-10 size-19 rounded-full">
+                    <figcaption class="mt-4"><span class="block font-semibold">Ian Klein</span> <span class="text-[15px] text-white/85">Digital Marketer</span></figcaption>
+                </figure>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-ink pt-20 pb-16 text-white [--focus:var(--color-green)] lg:pt-25">
+        <div class="container-page">
+            <div id="contact" class="cta scroll-mt-20">
+                <div>
+                    <h2>Ready to launch your next project?</h2>
+                    <p class="text-white/70">With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
+                </div>
+                <button type="button" class="btn" data-project>Start a project</button>
+            </div>
+
+            <div class="mt-20 grid grid-cols-2 gap-x-8 gap-y-12 md:grid-cols-[2fr_1fr_1fr_1.3fr] lg:mt-36">
+                <div class="max-md:col-span-2">
+                    <a href="#main" class="text-2xl font-semibold tracking-tight transition hover:text-green">Brainwave.io</a>
+                    <p class="mt-5 max-w-72 text-[15px] text-white/70">With lots of unique blocks, you can easily build a page without coding. Build your next landing page.</p>
+                    <ul class="-ms-3 mt-5 flex">
+                        <li><a class="social" href="https://x.com/" aria-label="Twitter"><svg class="size-4.5" aria-hidden="true"><use href="images/icons.svg#twitter"/></svg></a></li>
+                        <li><a class="social" href="https://www.facebook.com/" aria-label="Facebook"><svg class="size-4.5" aria-hidden="true"><use href="images/icons.svg#facebook"/></svg></a></li>
+                        <li><a class="social" href="https://www.instagram.com/" aria-label="Instagram"><svg class="size-4.5" aria-hidden="true"><use href="images/icons.svg#instagram"/></svg></a></li>
+                        <li><a class="social" href="https://www.linkedin.com/" aria-label="LinkedIn"><svg class="size-4.5" aria-hidden="true"><use href="images/icons.svg#linkedin"/></svg></a></li>
+                    </ul>
+                </div>
+                <nav aria-labelledby="footer-company">
+                    <h3 id="footer-company" class="text-[15px] font-normal text-white/70">Company</h3>
+                    <ul class="mt-5 grid justify-items-start gap-2">
+                        <li><a class="link hover:text-green" href="#story">Our story</a></li>
+                        <li><a class="link hover:text-green" href="#why">Why us</a></li>
+                        <li><a class="link hover:text-green" href="#testimonial">Testimonial</a></li>
+                        <li><a class="link hover:text-green" href="#contact">Contact us</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footer-services">
+                    <h3 id="footer-services" class="text-[15px] font-normal text-white/70">Services</h3>
+                    <ul class="mt-5 grid justify-items-start gap-2">
+                        <li><a class="link hover:text-green" href="#services">Graphic Design</a></li>
+                        <li><a class="link hover:text-green" href="#services">Web Development</a></li>
+                        <li><a class="link hover:text-green" href="#services">Content Writing</a></li>
+                    </ul>
+                </nav>
+                <nav aria-labelledby="footer-work">
+                    <h3 id="footer-work" class="text-[15px] font-normal text-white/70">Work</h3>
+                    <ul class="mt-5 grid justify-items-start gap-2">
+                        <li><a class="link hover:text-green" href="#work">Aura Branding</a></li>
+                        <li><a class="link hover:text-green" href="#work">AB.S Snack Packaging</a></li>
+                        <li><a class="link hover:text-green" href="#work">Gradient Website</a></li>
+                        <li><a class="link hover:text-green" href="#work">Magazine Content</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <dialog id="project-dialog" class="project-dialog" aria-labelledby="dialog-title">
+        <div class="flex items-start justify-between gap-4">
+            <h2 id="dialog-title" class="text-h2 leading-tight">Start a project</h2>
+            <button type="button" id="dialog-close" class="-me-2 -mt-1 flex size-11 shrink-0 items-center justify-center rounded-full transition hover:bg-mist hover:text-brand" aria-label="Close">
+                <svg class="size-4.5" aria-hidden="true"><use href="images/icons.svg#close"/></svg>
+            </button>
+        </div>
+        <form id="project-form" class="mt-5 grid gap-5">
+            <label class="font-semibold">Name
+                <input class="field font-normal" name="name" autocomplete="name" required>
+            </label>
+            <label class="font-semibold">Email
+                <input class="field font-normal" type="email" name="email" autocomplete="email" required>
+            </label>
+            <label class="font-semibold">Service
+                <select class="field font-normal" name="service">
+                    <option>Graphic Design</option>
+                    <option>Web Development</option>
+                    <option>Content Writing</option>
+                </select>
+            </label>
+            <label class="font-semibold">About your project
+                <textarea class="field block font-normal" name="message" rows="3" required></textarea>
+            </label>
+            <button class="btn">Send message</button>
+            <p id="form-status" role="status" class="font-semibold text-brand empty:hidden"></p>
+        </form>
+    </dialog>
+</body>
 </html>
